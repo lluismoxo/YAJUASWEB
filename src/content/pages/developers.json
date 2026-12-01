@@ -20,7 +20,7 @@
     "ROI you cannot demonstrate",
     "Scaffold and test",
     "Scoped integrations",
-    "Fork and publish",
+    "Adapt a template",
     "Submit"
   ],
   "forms": 1,
@@ -65,7 +65,7 @@
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureWhite pt-2"
           },
           {
-            "label": "Fork and publish",
+            "label": "Adapt a template",
             "openClass": "w-full transition-colors bg-no-repeat border-t-pureWhite pt-2 border-t-0 bg-gradient-to-r from-coral-500 via-violet-500 to-blue-500 bg-[length:100%_2px] bg-top",
             "media": "<div class=\"mb-10 motion-safe:animate-[fadeInUp_0.5s_forwards_ease-in-out] motion-safe:opacity-0 md:mb-0\"><img alt=\"Fork and publish\" class=\"rounded-xl object-cover p-0\" width=\"1360\" height=\"1360\" srcset=\"/assets/img/00000000000012aabd756baf0c1850a37d96fe97-1360x1360.webp?auto=format&amp;fit=max&amp;q=80&amp;w=340 340w, /assets/img/00000000000012aabd756baf0c1850a37d96fe97-1360x1360.webp?auto=format&amp;fit=max&amp;q=80&amp;w=680 680w, /assets/img/00000000000012aabd756baf0c1850a37d96fe97-1360x1360.webp?auto=format&amp;fit=max&amp;q=80&amp;w=1020 1020w, /assets/img/00000000000012aabd756baf0c1850a37d96fe97-1360x1360.webp?auto=format&amp;fit=max&amp;q=80&amp;w=1360 1360w\" src=\"/assets/img/00000000000012aabd756baf0c1850a37d96fe97-1360x1360.webp?auto=format&amp;fit=max&amp;q=80&amp;w=1360\"></div>",
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureWhite pt-2"

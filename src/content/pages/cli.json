@@ -16,7 +16,7 @@
   },
   "buttons": [
     "What is the Yaju CLI?",
-    "Do I need the dashboard at all?",
+    "What can I do from the CLI?",
     "Does it work in CI/CD?",
     "Where are secrets stored?",
     "Can I use it with agents built elsewhere?",
@@ -36,7 +36,7 @@
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureBlack pt-2"
           },
           {
-            "label": "Do I need the dashboard at all?",
+            "label": "What can I do from the CLI?",
             "openClass": "w-full transition-colors bg-no-repeat border-t-pureBlack pt-2 border-t-0 bg-gradient-to-r from-coral-500 via-violet-500 to-blue-500 bg-[length:100%_2px] bg-top",
             "media": null,
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureBlack pt-2"

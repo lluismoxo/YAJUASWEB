@@ -1,6 +1,6 @@
 {
   "route": "/solutions/telecommunications",
-  "title": "Telecommunications — Run agents at network scale, under control | Yaju",
+  "title": "AI Agent Orchestration for Legal Services | Yaju",
   "key": "solutions__telecommunications",
   "header": "header-38902ffd9614",
   "footer": "footer-44280ce54388",
@@ -16,7 +16,7 @@
   },
   "buttons": [
     "Access controlled at the moment of action",
-    "A trace for every run, replayable",
+    "Reviewable evidence from each run",
     "Spend you can attribute and cap",
     "",
     "",
@@ -35,7 +35,7 @@
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureWhite pt-2"
           },
           {
-            "label": "A trace for every run, replayable",
+            "label": "Reviewable evidence from each run",
             "openClass": "w-full transition-colors bg-no-repeat border-t-pureWhite pt-2 border-t-0 bg-gradient-to-r from-coral-500 via-violet-500 to-blue-500 bg-[length:100%_2px] bg-top",
             "media": "<div class=\"mb-10 motion-safe:animate-[fadeInUp_0.5s_forwards_ease-in-out] motion-safe:opacity-0 md:mb-0\"><img alt=\"Flowchart-style interface showing a network operations workflow: “Detect network incidents” → “Log collection and preprocessing” → “Root cause analysis (RCA)” branching to “Root cause unclear” or “Root cause detected,” followed by “Report to engineering team,” all displayed on a purple grid background.\" class=\"rounded-xl object-cover p-0\" width=\"1360\" height=\"1360\" srcset=\"/assets/img/yaju-telecom-trace-1360x1360.webp\" src=\"/assets/img/yaju-telecom-trace-1360x1360.webp\"></div>",
             "closedClass": "w-full transition-colors border-t bg-gradient-to-r bg-[length:100%_2px] bg-bottom bg-no-repeat border-t-pureWhite pt-2"
