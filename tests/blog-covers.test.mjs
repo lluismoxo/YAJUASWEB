@@ -45,3 +45,23 @@ test('update embedded page states with the same cover, logo and accessible link 
   assert.ok(html.includes(`src="${logoFor('negro')}" style="position: absolute; filter: drop-shadow(0 1px 2px #fff8);"`));
   assert.ok(html.includes('aria-label="Read the article"'));
 });
+
+test('use a selected article cover on every card without changing the general cover rotation', () => {
+  const slug = '/blog/second';
+  const selected = '/assets/optimized/yaju-blog-002-ef00-1088x612.webp';
+  const unrelated = card('/blog/first') + card('/blog/third', second, 'negro') + card('/blog/fourth');
+  const selectedCard = card(slug);
+  const selectedState = pageData(card('https://www.yajuas.com' + slug + '/?ref=example'));
+  const pages = new Map([['blog/index.html', selectedCard + unrelated], ['index.html', selectedState]]);
+  const previous = createBlogCovers(additions).assign(pages);
+  const catalog = createBlogCovers([
+    ...additions,
+    { id: 'BLOG-002', src: selected, width: 1088, height: 612, logo: 'negro', path: slug },
+  ]);
+  const rewrite = catalog.assign(pages);
+  assert.deepEqual(catalog.files, [addition, selected]);
+  assert.ok(rewrite(selectedCard).includes(`<source srcset="${selected} 1088w">`));
+  assert.ok(rewrite(selectedState).includes(selected));
+  assert.ok(rewrite(selectedCard).includes(`src="${logoFor('negro')}"`));
+  assert.equal(rewrite(unrelated), previous(unrelated));
+});

@@ -39,19 +39,26 @@ function rewriteCards(source, callback) {
 export function createBlogCovers(entries) {
   const files = new Set();
   const ids = new Set();
-  const additions = entries.map(({ id, src, width, height, logo }) => {
+  const additions = [];
+  const overrides = new Map();
+  for (const { id, src, width, height, logo, path } of entries) {
     if (!/^BLOG-\d{3}$/.test(id) || ids.has(id) || !newCoverPath.test(src) || files.has(src) ||
         !Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1 ||
         !Object.hasOwn(logoShadow, logo)) {
       throw new Error('Invalid blog cover addition: ' + id);
     }
+    if (path !== undefined && (typeof path !== 'string' || path.match(articlePath)?.[1] !== path || overrides.has(path))) {
+      throw new Error('Invalid blog cover article path: ' + id);
+    }
     ids.add(id);
     files.add(src);
-    return { src, width, logo: '/assets/blog-covers/yaju-logo-' + logo + '.png', shadow: logoShadow[logo] };
-  });
+    const asset = { src, width, logo: '/assets/blog-covers/yaju-logo-' + logo + '.png', shadow: logoShadow[logo] };
+    if (path) overrides.set(path, asset);
+    else additions.push(asset);
+  }
 
   function assign(sources) {
-    if (!additions.length) return html => html;
+    if (!additions.length && !overrides.size) return html => html;
     const articles = new Map();
     const existing = new Map();
     function inspect(html) {
@@ -68,9 +75,11 @@ export function createBlogCovers(entries) {
 
     // Keep the first use of each original cover on the blog when possible.
     // Every pass through the pool uses each background once before any repeats.
-    inspect(sources.get('blog/index.html') || '');
-    for (const [page, html] of sources) {
-      if (page !== 'blog/index.html') inspect(html);
+    if (additions.length) {
+      inspect(sources.get('blog/index.html') || '');
+      for (const [page, html] of sources) {
+        if (page !== 'blog/index.html') inspect(html);
+      }
     }
     const pool = new Map([...additions, ...existing.values()].map(cover => [cover.src, cover]));
     let available = new Map(pool);
@@ -87,7 +96,7 @@ export function createBlogCovers(entries) {
     }
 
     return html => rewriteCards(html, (card, path, cover, logo) => {
-      const asset = assigned.get(path);
+      const asset = overrides.get(path) || assigned.get(path);
       if (!asset) return card;
       const srcset = asset.width ? asset.src + ' ' + asset.width + 'w' : asset.src;
       const coverTag = cover.replace(/\ssrc="[^"]*"/, ' src="' + asset.src + '"')

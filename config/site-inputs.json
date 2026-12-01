@@ -3829,6 +3829,102 @@
     "output": "assets/img/yaju-tls-240x240.png"
   },
   {
+    "source": "static/assets/optimized/yaju-img-033-723e6336478d-1200x677.webp",
+    "output": "assets/optimized/yaju-img-033-723e6336478d-1200x677.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-033-b776f9d3196d-480x271.webp",
+    "output": "assets/optimized/yaju-img-033-b776f9d3196d-480x271.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-033-ffaeb4e499aa-768x433.webp",
+    "output": "assets/optimized/yaju-img-033-ffaeb4e499aa-768x433.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-066-252d7d29c706-480x480.webp",
+    "output": "assets/optimized/yaju-img-066-252d7d29c706-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-066-a08619db6544-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-066-a08619db6544-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-066-b1fd0cba6d0c-768x768.webp",
+    "output": "assets/optimized/yaju-img-066-b1fd0cba6d0c-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-067-5df3943ba30c-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-067-5df3943ba30c-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-067-94dd60d7ba54-480x480.webp",
+    "output": "assets/optimized/yaju-img-067-94dd60d7ba54-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-067-c27d1ecec954-768x768.webp",
+    "output": "assets/optimized/yaju-img-067-c27d1ecec954-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-076-263c07c0065a-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-076-263c07c0065a-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-076-321c5e335dd9-480x480.webp",
+    "output": "assets/optimized/yaju-img-076-321c5e335dd9-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-076-b3b6ba9f2074-768x768.webp",
+    "output": "assets/optimized/yaju-img-076-b3b6ba9f2074-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-096-0782cf0887e9-480x480.webp",
+    "output": "assets/optimized/yaju-img-096-0782cf0887e9-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-096-28981a30cc08-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-096-28981a30cc08-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-096-8ddd398d393c-768x768.webp",
+    "output": "assets/optimized/yaju-img-096-8ddd398d393c-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-140-012f40755c41-768x768.webp",
+    "output": "assets/optimized/yaju-img-140-012f40755c41-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-140-2d1dbe2c9452-480x480.webp",
+    "output": "assets/optimized/yaju-img-140-2d1dbe2c9452-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-140-54e888ad3b87-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-140-54e888ad3b87-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-146-0226ea355995-480x480.webp",
+    "output": "assets/optimized/yaju-img-146-0226ea355995-480x480.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-146-956dcf264121-768x768.webp",
+    "output": "assets/optimized/yaju-img-146-956dcf264121-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-146-f6eb0439b190-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-146-f6eb0439b190-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-147-00cf0b97324c-768x768.webp",
+    "output": "assets/optimized/yaju-img-147-00cf0b97324c-768x768.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-147-3e9ce4c0516b-1200x1200.webp",
+    "output": "assets/optimized/yaju-img-147-3e9ce4c0516b-1200x1200.webp"
+  },
+  {
+    "source": "static/assets/optimized/yaju-img-147-955204c401cc-480x480.webp",
+    "output": "assets/optimized/yaju-img-147-955204c401cc-480x480.webp"
+  },
+  {
     "source": "static/assets/site-updates-2026-09-29.js",
     "output": "assets/site-updates-2026-09-29.js"
   },
