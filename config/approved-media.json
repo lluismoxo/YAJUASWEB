@@ -289,21 +289,22 @@
     "originals": [
       "/assets/img/00000000000013ca1d3cab55b011e97c1ad6599b-1800x1016.webp"
     ],
-    "src": "/assets/optimized/yaju-img-033-723e6336478d-1200x677.webp",
+    "src": "/assets/optimized/yaju-r4-factory1-d-a1e082e2c3bb-1200x677.webp",
     "width": 1200,
     "height": 677,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-033-b776f9d3196d-480x271.webp",
+        "src": "/assets/optimized/yaju-r4-factory1-d-7a5b6b14ae46-480x271.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-033-ffaeb4e499aa-768x433.webp",
+        "src": "/assets/optimized/yaju-r4-factory1-d-5efd053e5036-768x433.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/team-collaboration-in-modern-engineering-facility-35383624/",
-    "license": "https://www.pexels.com/license/"
+    "source": "https://www.pexels.com/photo/abstract-geometric-glass-sculpture-in-studio-lighting-40636538/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
   },
   {
     "id": "IMG-037",
@@ -488,44 +489,47 @@
   {
     "id": "IMG-066",
     "originals": [
-      "/assets/img/0000000000003af3aea0ed30b58eaccf0e90be66-1128x1128.webp"
+      "/assets/img/0000000000003af3aea0ed30b58eaccf0e90be66-1128x1128.webp",
+      "/assets/img/000000000000279d1a95bfaf60687ea151da296e-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-066-a08619db6544-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-opt2-d-96e829380216-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-066-252d7d29c706-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-opt2-d-9f3f79130773-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-066-b1fd0cba6d0c-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-opt2-d-51146ef348f3-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/gradient-blue-silhouettes-of-misty-mountains-12486830/",
-    "license": "https://www.pexels.com/license/"
+    "source": "https://www.pexels.com/photo/surface-of-a-metallic-material-with-a-purple-tint-4850266/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
   },
   {
     "id": "IMG-067",
     "originals": [
       "/assets/img/0000000000003ed86c533d4f16f29bb7c0cb133b-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-067-5df3943ba30c-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-cli1-8537fd2e4517-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-067-94dd60d7ba54-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-cli1-69074e32cc9e-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-067-c27d1ecec954-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-cli1-008c593bdcce-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/colleagues-working-in-an-office-7792829/",
-    "license": "https://www.pexels.com/license/"
+    "source": "https://www.pexels.com/photo/building-with-geometric-roof-in-daylight-5098095/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
   },
   {
     "id": "IMG-068",
@@ -572,23 +576,25 @@
   {
     "id": "IMG-076",
     "originals": [
-      "/assets/img/0000000000005a365f105b938e9abecb40d2ff8d-1128x1128.webp"
+      "/assets/img/0000000000005a365f105b938e9abecb40d2ff8d-1128x1128.webp",
+      "/assets/img/000000000000faca88a187923b0c2d9fa6a7d00d-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-076-263c07c0065a-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-opt3-a-89c0bdc0e492-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-076-321c5e335dd9-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-opt3-a-715b7c407813-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-076-b3b6ba9f2074-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-opt3-a-b9ceb484c861-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/abstract-motion-blur-with-pink-and-purple-hues-29576345/",
-    "license": "https://www.pexels.com/license/"
+    "source": "https://www.pexels.com/photo/vibrant-3d-abstract-purple-liquid-art-background-33866370/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
   },
   {
     "id": "IMG-078",
@@ -720,21 +726,21 @@
     "originals": [
       "/assets/img/00000000000085a95c125c4bcf4f33deeb1a0ddf-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-096-28981a30cc08-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-obs1-a-e900f60d218e-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-096-0782cf0887e9-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-obs1-a-7827c0e2ff55-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-096-8ddd398d393c-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-obs1-a-c09aaf9a2446-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://unsplash.com/photos/developer-working-on-multiple-screens-in-a-dark-office-v9iowyOH7QQ",
-    "license": "https://unsplash.com/license",
+    "source": "https://www.pexels.com/photo/abstract-green-wave-pattern-with-smooth-curves-31216390/",
+    "license": "https://www.pexels.com/license/",
     "decorative": true
   },
   {
@@ -1095,20 +1101,20 @@
     "originals": [
       "/assets/img/000000000000c66dc3f6cc0343615da75107f559-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-140-54e888ad3b87-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-cli3-9a095ee4395e-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-140-2d1dbe2c9452-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-cli3-f683fdc9b417-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-140-012f40755c41-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-cli3-8ed036c3d221-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/people-working-together-in-the-office-8353769/",
+    "source": "https://www.pexels.com/photo/modern-architectural-facade-with-geometric-design-32655956/",
     "license": "https://www.pexels.com/license/",
     "decorative": true
   },
@@ -1142,20 +1148,20 @@
     "originals": [
       "/assets/img/000000000000d14b134abf41b8c56f6cd836ff11-1128x1128.webp"
     ],
-    "src": "/assets/optimized/yaju-img-146-f6eb0439b190-1200x1200.webp",
-    "width": 1200,
-    "height": 1200,
+    "src": "/assets/optimized/yaju-r4-opt1-d-34efe69b8e96-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-146-0226ea355995-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-opt1-d-41ef2ca5f6e8-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-146-956dcf264121-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-opt1-d-e958d67c58a4-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/vibrant-abstract-satin-fabric-waves-in-blue-and-purple-37589994/",
+    "source": "https://www.pexels.com/photo/abstract-purple-wave-texture-background-40633170/",
     "license": "https://www.pexels.com/license/",
     "decorative": true
   },
@@ -1164,21 +1170,22 @@
     "originals": [
       "/assets/img/000000000000d2714973ae7d212aeb8fa7cf7850-1360x1360.webp"
     ],
-    "src": "/assets/optimized/yaju-img-147-3e9ce4c0516b-1200x1200.webp",
+    "src": "/assets/optimized/yaju-r4-grants-e-efe8d2634c5b-1200x1200.webp",
     "width": 1200,
     "height": 1200,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-147-955204c401cc-480x480.webp",
+        "src": "/assets/optimized/yaju-r4-grants-e-4b8e3ecc348f-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-147-00cf0b97324c-768x768.webp",
+        "src": "/assets/optimized/yaju-r4-grants-e-0ab3b2fe4070-768x768.webp",
         "width": 768
       }
     ],
-    "source": "https://www.pexels.com/photo/colleagues-talking-with-each-other-7156218/",
-    "license": "https://www.pexels.com/license/"
+    "source": "https://www.pexels.com/photo/abstract-light-and-shadow-on-orange-wall-29037324/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
   },
   {
     "id": "IMG-148",
@@ -1959,6 +1966,208 @@
         "width": 768
       }
     ],
+    "decorative": true
+  },
+  {
+    "id": "R4-HOME",
+    "originals": [
+      "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/185601cd46c268707c7f97c2f9a0eecec727916a-1440x1040.png"
+    ],
+    "src": "/assets/optimized/yaju-r4-home-d5b570aaa2f8-1440x1040.webp",
+    "width": 1440,
+    "height": 1040,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-home-c9b37d578369-360x260.webp",
+        "width": 360
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-home-85fff1bcc16a-720x520.webp",
+        "width": 720
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-home-6642a34388a0-1080x780.webp",
+        "width": 1080
+      }
+    ],
+    "source": "https://www.pexels.com/photo/a-man-in-a-checkered-shirt-and-yellow-cap-12669170/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-CLI2",
+    "originals": [
+      "/assets/img/000000000000578b231ee47515cd916734e74555-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-cli2-fd6a46d61913-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-cli2-919806df76d3-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-cli2-6b6b58ad6f8d-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/mirrored-facade-of-modern-building-at-sunset-5196653/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-FACTORY2",
+    "originals": [
+      "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/92d9e62179a0f64d4adb45578e27d43e6a723498-1800x1120.png"
+    ],
+    "src": "/assets/optimized/yaju-r4-factory2-f-9019a07eb3b3-1200x747.webp",
+    "width": 1200,
+    "height": 747,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-factory2-f-f7b8d9c100eb-480x299.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-factory2-f-07d7a9ae380a-768x478.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/man-writing-a-code-on-a-computer-and-laptop-9553905/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-OBS2",
+    "originals": [
+      "/assets/img/000000000000bd78c922405ef24388a10f2c3f7f-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-obs2-e-31ca984b9ab7-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-obs2-e-bdffe2ae0abb-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-obs2-e-c842f2a44dfc-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/dark-photo-with-green-lines-16708389/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-OBS3",
+    "originals": [
+      "/assets/img/00000000000026a880c3fc2509f8588eddb2689a-1140x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-obs3-e-da206140617b-1140x1128.webp",
+    "width": 1140,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-obs3-e-f20501060c26-480x475.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-obs3-e-a4e371c59e7c-768x760.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/dynamic-abstract-green-light-trails-on-dark-background-34281360/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-OBS4",
+    "originals": [
+      "/assets/img/000000000000cd089db5650e35bb79c61b314f53-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-obs4-f-796609dbbbd7-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-obs4-f-db3f1883fc45-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-obs4-f-ed5f081acf2c-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/ripples-on-the-surface-of-the-water-9667514/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-SPEND1",
+    "originals": [
+      "/assets/img/00000000000026a782577d12dcef400aa494e567-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-spend1-b-72f1f2ad26e8-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-spend1-b-b967aac9203c-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-spend1-b-8c1fc4b71494-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/a-light-pattern-12024203/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-SPEND2",
+    "originals": [
+      "/assets/img/0000000000005ca0bf8875c87e84f93b3e44e4f9-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-spend2-c-916ccb1f1669-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-spend2-c-f2d5f6b3ed61-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-spend2-c-4c76b216cd8b-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/abstract-blue-and-purple-geometric-art-design-30004063/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R4-SPEND3",
+    "originals": [
+      "/assets/img/000000000000a677e1b67bf9727a2b1fb708baf2-1128x1128.webp"
+    ],
+    "src": "/assets/optimized/yaju-r4-spend3-c-4a4712f9a1d9-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r4-spend3-c-b18805b36af1-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r4-spend3-c-e37474849b46-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/vibrant-abstract-3d-waves-in-purple-and-blue-31622908/",
+    "license": "https://www.pexels.com/license/",
     "decorative": true
   }
 ]

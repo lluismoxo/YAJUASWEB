@@ -178,5 +178,35 @@
     "source": "https://www.pexels.com/photo/concrete-modern-architecture-11994110/",
     "license": "https://www.pexels.com/license/",
     "logo": "blanco"
+  },
+  {
+    "id": "BLOG-031",
+    "path": "/blog/a-small-agent-for-a-narrow-job",
+    "src": "/assets/optimized/yaju-blog-031-1af8be49ed9b-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/abstract-colorful-light-waves-background-35009092/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "negro"
+  },
+  {
+    "id": "BLOG-032",
+    "path": "/blog/transcription-is-an-input-problem",
+    "src": "/assets/optimized/yaju-blog-032-182da62bd77d-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/abstract-colorful-light-waves-background-30920083/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "blanco"
+  },
+  {
+    "id": "BLOG-033",
+    "path": "/blog/building-for-ai-regulation",
+    "src": "/assets/optimized/yaju-blog-033-f8223531d756-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/curving-shaped-fragment-of-modern-building-7078717/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "negro"
   }
 ]
