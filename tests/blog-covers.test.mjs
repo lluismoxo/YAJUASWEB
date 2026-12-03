@@ -65,3 +65,21 @@ test('use a selected article cover on every card without changing the general co
   assert.ok(rewrite(selectedCard).includes(`src="${logoFor('negro')}"`));
   assert.equal(rewrite(unrelated), previous(unrelated));
 });
+
+test('use one shared replacement for two article paths without adding it to the cover rotation', () => {
+  const sharedPaths = ['/blog/second', '/blog/third'];
+  const replacement = '/assets/optimized/yaju-blog-002-ef00-1088x612.webp';
+  const unrelated = card('/blog/first') + card('/blog/fourth');
+  const targets = sharedPaths.map(path => card(path)).join('');
+  const state = pageData(card('https://www.yajuas.com' + sharedPaths[1] + '/?ref=example'));
+  const pages = new Map([['blog/index.html', targets + unrelated], ['index.html', state]]);
+  const baseline = createBlogCovers(additions).assign(pages);
+  const selection = { id: 'BLOG-002', src: replacement, width: 1088, height: 612, logo: 'negro', paths: sharedPaths };
+  const catalog = createBlogCovers([...additions, selection]);
+  const rewrite = catalog.assign(pages);
+  assert.deepEqual(catalog.files, [addition, replacement]);
+  assert.equal(rewrite(targets).split(`src="${replacement}"`).length - 1, 2);
+  assert.ok(rewrite(state).includes(replacement));
+  assert.equal(rewrite(unrelated), baseline(unrelated));
+  assert.throws(() => createBlogCovers([{ ...selection, paths: [sharedPaths[0], sharedPaths[0]] }]), /Invalid blog cover article path/);
+});
