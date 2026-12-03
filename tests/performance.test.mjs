@@ -26,3 +26,12 @@ test('responsive badges use real width variants and preserve their original aspe
   for(const variant of image.variants){const m=await sharp('static'+variant.src).metadata();assert.equal(m.width,variant.width);assert(Math.abs(m.height-m.width*image.height/image.width)<=1);assert(html.includes(`${variant.src} ${variant.width}w`));}
  }
 });
+test('blog covers after the lead and existing navigation artwork are deferred',async()=>{
+ const html=await readFile('public/blog/index.html','utf8');
+ const covers=[...html.matchAll(/<img\b[^>]*data-yaju-blog-cover="true"[^>]*>/g)].map(m=>m[0]);
+ assert(covers.length>2);
+ assert(covers.slice(0,2).every(tag=>!tag.includes('loading="lazy"')));
+ assert(covers.slice(2).every(tag=>tag.includes('loading="lazy"')));
+ const nav=[...html.matchAll(/<img\b[^>]*data-yaju-nav-logo="true"[^>]*>/g)].map(m=>m[0]);
+ assert(nav.length>0&&nav.every(tag=>tag.includes('loading="lazy"')));
+});

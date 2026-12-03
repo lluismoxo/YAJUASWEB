@@ -208,5 +208,48 @@
     "source": "https://www.pexels.com/photo/curving-shaped-fragment-of-modern-building-7078717/",
     "license": "https://www.pexels.com/license/",
     "logo": "negro"
+  },
+  {
+    "id": "BLOG-034",
+    "paths": [
+      "/blog/automations-early-footprint",
+      "/blog/agents-and-systems-of-record"
+    ],
+    "src": "/assets/optimized/yaju-blog-034-5b73ade43951-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/vibrant-abstract-light-streaks-on-dark-background-40688232/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "blanco"
+  },
+  {
+    "id": "BLOG-035",
+    "path": "/blog/agents-in-manufacturing-operations",
+    "src": "/assets/optimized/yaju-blog-035-6351afa57307-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/vivid-abstract-blue-and-orange-textured-surface-40169308/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "blanco"
+  },
+  {
+    "id": "BLOG-036",
+    "path": "/blog/multimodal-embeddings",
+    "src": "/assets/optimized/yaju-blog-036-01e9c3b3dee3-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/abstract-background-with-many-colors-and-shapes-28250942/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "negro"
+  },
+  {
+    "id": "BLOG-037",
+    "path": "/blog/agent-workloads-and-infrastructure",
+    "src": "/assets/optimized/yaju-blog-037-23f3c34bce6a-1088x612.webp",
+    "width": 1088,
+    "height": 612,
+    "source": "https://www.pexels.com/photo/the-inside-of-a-building-with-a-curved-ceiling-27443027/",
+    "license": "https://www.pexels.com/license/",
+    "logo": "negro"
   }
 ]

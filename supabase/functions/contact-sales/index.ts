@@ -53,7 +53,7 @@ function opcional(v: unknown, max: number): string | null {
 
 interface Contacto {
   first_name: string; last_name: string; email: string; job_title: string; country: string;
-  phone: string | null; company_size: string; use_case: string; marketing_opt_in: boolean;
+  phone: string | null; company_size: string; use_case: string; platform_preference?: string; marketing_opt_in: boolean;
 }
 
 function validar(b: Record<string, unknown>): { ok: true; data: Contacto } | { ok: false; fields: Record<string, string> } {
@@ -70,6 +70,11 @@ function validar(b: Record<string, unknown>): { ok: true; data: Contacto } | { o
   const job_title = str(b.job_title), country = str(b.country), company_size = str(b.company_size);
   const use_case = texto(b.use_case);
   const phone = str(b.phone);
+  const platform_preference = str(b.platform_preference);
+  if ((b.platform_preference != null && typeof b.platform_preference !== "string") ||
+      (platform_preference && !rules?.Platform_Preference__c?.values?.includes(platform_preference))) {
+    fields.platform_preference = "invalid";
+  }
   req("first_name", first_name, 100);
   req("last_name", last_name, 100);
   req("email", email, 254);
@@ -86,6 +91,7 @@ function validar(b: Record<string, unknown>): { ok: true; data: Contacto } | { o
     data: {
       first_name, last_name, email, job_title, country, company_size, use_case,
       phone: phone || null,
+      ...(platform_preference ? { platform_preference } : {}),
       marketing_opt_in: optin === true || optin === "true" || optin === "yes" || optin === "on" || optin === 1,
     },
   };
@@ -115,6 +121,7 @@ function emailHtml(r: Record<string, unknown>): string {
     ["Teléfono", r.phone || "—"],
     ["Tamaño de empresa", r.company_size],
     ["Cómo quiere usar la IA", r.use_case],
+    ...(r.platform_preference ? [["Plataforma preferida", r.platform_preference] as [string, unknown]] : []),
     ["Acepta emails de marketing", r.marketing_opt_in ? "Sí" : "No"],
     ["Página", r.source_page || "—"],
     ["UTM", [r.utm_source, r.utm_medium, r.utm_campaign].filter(Boolean).join(" · ") || "—"],
@@ -154,6 +161,7 @@ async function enviarAviso(cfg: Config, r: Record<string, unknown>): Promise<{ o
     if (!res.ok) return { ok: false, error: `resend_http_${res.status}` };
     let id = "";
     try { id = JSON.parse(body).id ?? ""; } catch { /* sin id */ }
+    if (typeof id !== "string" || !id.trim()) return { ok: false, error: "resend_invalid_response" };
     return { ok: true, id };
   } catch (e) {
     return { ok: false, error: "resend_unavailable" };
@@ -207,14 +215,19 @@ Deno.serve(async (req: Request) => {
   }
 
   // 2. avisar por email; si falla, el contacto ya esta guardado
-  const aviso = await enviarAviso(cfg, guardado);
-  const { error: errAviso } = await db.from("contact_requests").update(
-    aviso.ok
-      ? { notification_status: "sent", notification_id: aviso.id || null, notification_error: null, notified_at: new Date().toISOString() }
-      : { notification_status: "failed", notification_error: aviso.error },
-  ).eq("id", guardado.id);
-  if (!aviso.ok) console.error("aviso por email:", aviso.error);
-  if (errAviso) console.error("notification_status_update_failed");
+  try {
+    const aviso = await enviarAviso(cfg, guardado);
+    const { error: errAviso } = await db.from("contact_requests").update(
+      aviso.ok
+        ? { notification_status: "sent", notification_id: aviso.id || null, notification_error: null, notified_at: new Date().toISOString() }
+        : { notification_status: "failed", notification_error: aviso.error },
+    ).eq("id", guardado.id);
+    if (!aviso.ok) console.error("aviso por email:", aviso.error);
+    if (errAviso) console.error("notification_status_update_failed");
+  } catch {
+    // The row already exists even when notification bookkeeping fails.
+    console.error("notification_status_update_failed");
+  }
 
   return json(201, { ok: true }, cors);
   } catch(error) {

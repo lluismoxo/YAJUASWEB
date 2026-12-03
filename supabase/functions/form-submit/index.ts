@@ -159,6 +159,7 @@ async function enviarAviso(cfg: Config, r: Record<string, unknown>): Promise<{ o
     if (!res.ok) return { ok: false, error: `resend_http_${res.status}` };
     let id = "";
     try { id = JSON.parse(body).id ?? ""; } catch { /* sin id */ }
+    if (typeof id !== "string" || !id.trim()) return { ok: false, error: "resend_invalid_response" };
     return { ok: true, id };
   } catch (e) {
     return { ok: false, error: "resend_unavailable" };
@@ -230,14 +231,19 @@ Deno.serve(async (req: Request) => {
   }
 
   // 2. avisar por email; si falla, el envio ya esta guardado
-  const aviso = await enviarAviso(cfg, guardado);
-  const { error: errAviso } = await db.from("form_submissions").update(
-    aviso.ok
-      ? { notification_status: "sent", notification_id: aviso.id || null, notification_error: null, notified_at: new Date().toISOString() }
-      : { notification_status: "failed", notification_error: aviso.error },
-  ).eq("id", guardado.id);
-  if (!aviso.ok) console.error("aviso por email:", aviso.error);
-  if (errAviso) console.error("notification_status_update_failed");
+  try {
+    const aviso = await enviarAviso(cfg, guardado);
+    const { error: errAviso } = await db.from("form_submissions").update(
+      aviso.ok
+        ? { notification_status: "sent", notification_id: aviso.id || null, notification_error: null, notified_at: new Date().toISOString() }
+        : { notification_status: "failed", notification_error: aviso.error },
+    ).eq("id", guardado.id);
+    if (!aviso.ok) console.error("aviso por email:", aviso.error);
+    if (errAviso) console.error("notification_status_update_failed");
+  } catch {
+    // The row already exists even when notification bookkeeping fails.
+    console.error("notification_status_update_failed");
+  }
 
   return json(201, { ok: true }, cors);
   } catch(error) {

@@ -41,20 +41,26 @@ export function createBlogCovers(entries) {
   const ids = new Set();
   const additions = [];
   const overrides = new Map();
-  for (const { id, src, width, height, logo, path } of entries) {
+  for (const { id, src, width, height, logo, path, paths } of entries) {
     if (!/^BLOG-\d{3}$/.test(id) || ids.has(id) || !newCoverPath.test(src) || files.has(src) ||
         !Number.isInteger(width) || width < 1 || !Number.isInteger(height) || height < 1 ||
         !Object.hasOwn(logoShadow, logo)) {
       throw new Error('Invalid blog cover addition: ' + id);
     }
-    if (path !== undefined && (typeof path !== 'string' || path.match(articlePath)?.[1] !== path || overrides.has(path))) {
-      throw new Error('Invalid blog cover article path: ' + id);
+    if (paths !== undefined && (path !== undefined || !Array.isArray(paths) || !paths.length)) {
+      throw new Error('Invalid blog cover article paths: ' + id);
     }
+    const articlePaths = paths ?? (path === undefined ? [] : [path]);
     ids.add(id);
     files.add(src);
     const asset = { src, width, logo: '/assets/blog-covers/yaju-logo-' + logo + '.png', shadow: logoShadow[logo] };
-    if (path) overrides.set(path, asset);
-    else additions.push(asset);
+    if (!articlePaths.length) additions.push(asset);
+    for (const article of articlePaths) {
+      if (typeof article !== 'string' || article.match(articlePath)?.[1] !== article || overrides.has(article)) {
+        throw new Error('Invalid blog cover article path: ' + id);
+      }
+      overrides.set(article, asset);
+    }
   }
 
   function assign(sources) {

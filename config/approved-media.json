@@ -289,20 +289,24 @@
     "originals": [
       "/assets/img/00000000000013ca1d3cab55b011e97c1ad6599b-1800x1016.webp"
     ],
-    "src": "/assets/optimized/yaju-r4-factory1-d-a1e082e2c3bb-1200x677.webp",
-    "width": 1200,
-    "height": 677,
+    "src": "/assets/optimized/yaju-r5-factory-k-3b5962502127-1800x1016.webp",
+    "width": 1800,
+    "height": 1016,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-r4-factory1-d-7a5b6b14ae46-480x271.webp",
+        "src": "/assets/optimized/yaju-r5-factory-k-e09cfc0f8ffe-480x271.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-r4-factory1-d-5efd053e5036-768x433.webp",
+        "src": "/assets/optimized/yaju-r5-factory-k-2a7c4cbfa6a5-768x433.webp",
         "width": 768
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-factory-k-fe4d93590697-1200x677.webp",
+        "width": 1200
       }
     ],
-    "source": "https://www.pexels.com/photo/abstract-geometric-glass-sculpture-in-studio-lighting-40636538/",
+    "source": "https://www.pexels.com/photo/a-flashing-light-in-the-dark-17194838/",
     "license": "https://www.pexels.com/license/",
     "decorative": true
   },
@@ -757,24 +761,24 @@
   },
   {
     "id": "IMG-098",
-    "src": "/assets/optimized/yaju-img-098-b7bb6de86548-1128x1128.webp",
-    "width": 1128,
-    "height": 1128,
-    "source": "https://www.pexels.com/photo/a-woman-looking-the-documents-7691662/",
-    "license": "https://www.pexels.com/license/",
     "originals": [
       "/assets/img/0000000000008beb50cc0d027f3bbfcf56563f7e-1128x1128.webp"
     ],
+    "src": "/assets/optimized/yaju-r5-gov-k-e692adb0d419-1128x1128.webp",
+    "width": 1128,
+    "height": 1128,
     "variants": [
       {
-        "src": "/assets/optimized/yaju-img-098-eee9d7a9bd50-480x480.webp",
+        "src": "/assets/optimized/yaju-r5-gov-k-9118483bc0d2-480x480.webp",
         "width": 480
       },
       {
-        "src": "/assets/optimized/yaju-img-098-d193101d9268-768x768.webp",
+        "src": "/assets/optimized/yaju-r5-gov-k-315bb801d12b-768x768.webp",
         "width": 768
       }
     ],
+    "source": "https://www.pexels.com/photo/modern-glass-corridor-with-architectural-details-37055172/",
+    "license": "https://www.pexels.com/license/",
     "decorative": true
   },
   {
@@ -2167,6 +2171,190 @@
       }
     ],
     "source": "https://www.pexels.com/photo/vibrant-abstract-3d-waves-in-purple-and-blue-31622908/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-LEGAL",
+    "originals": [
+      "/assets/img/000000000000b9481e05f8f2e1d27618b4e23cf0-1080x1080.jpg"
+    ],
+    "src": "/assets/optimized/yaju-r5-legal-d53447a9975b-1080x1080.webp",
+    "width": 1080,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-legal-8fbad3433a21-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-legal-fce909e33d57-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/supreme-court-of-the-united-states-facade-6610670/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-HEALTH1",
+    "originals": [
+      "/assets/img/000000000000b69260eb0e7a7e01b46e46ef7a15-1080x1080.jpg"
+    ],
+    "src": "/assets/optimized/yaju-r5-health1-6350a7a1b1f5-1080x1080.webp",
+    "width": 1080,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-health1-6b624ae4ec73-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-health1-eb5fb36db595-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/microscopes-in-a-laboratory-12904930/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-HEALTH2",
+    "originals": [
+      "/assets/img/000000000000df2a70f280194c1fc4f01987c4c1-1080x1080.jpg"
+    ],
+    "src": "/assets/optimized/yaju-r5-health2-d12f6fbcb9d4-1080x1080.webp",
+    "width": 1080,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-health2-79febd0f2610-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-health2-27c4e0bafd77-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/set-of-glass-tube-in-lab-4021781/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-FIN1",
+    "originals": [
+      "/assets/img/yaju-financial-evidence-1360x1360.webp"
+    ],
+    "src": "/assets/optimized/yaju-r5-fin1-9d041f04dfb4-1200x1200.webp",
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-fin1-8d75ec6300ad-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-fin1-1ba3013c01b9-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/birds-eye-view-of-roof-of-building-in-city-18734917/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-FIN2",
+    "originals": [
+      "/assets/img/yaju-financial-cost-1360x1360.webp"
+    ],
+    "src": "/assets/optimized/yaju-r5-fin2-2d026501715c-1200x1200.webp",
+    "width": 1200,
+    "height": 1200,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-fin2-b2215b09e454-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-fin2-25131e99f4c3-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/aerial-photography-of-high-rise-buildings-in-the-city-5656850/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-DEV1",
+    "originals": [
+      "/assets/img/000000000000aad920dfe8b269bfea7f77111be0-1080x1080.jpg"
+    ],
+    "src": "/assets/optimized/yaju-r5-dev1-k-5816f8f73c89-1080x1080.webp",
+    "width": 1080,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-dev1-k-2f1acf1ab3a7-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-dev1-k-7b992288cc05-768x768.webp",
+        "width": 768
+      }
+    ],
+    "source": "https://www.pexels.com/photo/modern-architectural-facade-with-blue-stripes-35407110/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-DEV2",
+    "originals": [
+      "/assets/img/yaju-developers-silos-1360x1360.webp"
+    ],
+    "src": "/assets/optimized/yaju-r5-dev2-j-ca6fe828e196-1360x1360.webp",
+    "width": 1360,
+    "height": 1360,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-dev2-j-2eb300bf850d-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-dev2-j-9c752d4981a2-768x768.webp",
+        "width": 768
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-dev2-j-efb8e17f9c7b-1200x1200.webp",
+        "width": 1200
+      }
+    ],
+    "source": "https://www.pexels.com/photo/abstract-modern-architecture-with-blue-glass-facade-29464842/",
+    "license": "https://www.pexels.com/license/",
+    "decorative": true
+  },
+  {
+    "id": "R5-DEV3",
+    "originals": [
+      "/assets/img/yaju-developers-roi-1360x1360.webp"
+    ],
+    "src": "/assets/optimized/yaju-r5-dev3-k-943fdc374bc4-1360x1360.webp",
+    "width": 1360,
+    "height": 1360,
+    "variants": [
+      {
+        "src": "/assets/optimized/yaju-r5-dev3-k-222972939d4b-480x480.webp",
+        "width": 480
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-dev3-k-950191a51116-768x768.webp",
+        "width": 768
+      },
+      {
+        "src": "/assets/optimized/yaju-r5-dev3-k-81bc3a9a6440-1200x1200.webp",
+        "width": 1200
+      }
+    ],
+    "source": "https://www.pexels.com/photo/modern-architectural-structure-under-clear-blue-sky-37183068/",
     "license": "https://www.pexels.com/license/",
     "decorative": true
   }

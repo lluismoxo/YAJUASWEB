@@ -18,6 +18,10 @@ Flujo: formulario de la web → Edge Function → tabla en Supabase → aviso po
 - `functions/form-submit/index.ts`: lo mismo para los formularios de programas.
 - El controlador nativo `src/client/forms.js` llama a las funciones; el build genera sus versiones traducidas.
 
+El campo «Platform preference» de Contact Sales se conserva en la columna opcional
+contact_requests.platform_preference y se incluye en el aviso. Aplica la migración
+20261203181456_contact_platform_preference.sql antes de desplegar la función actualizada.
+
 ## Secretos (Supabase Vault, nunca en el repositorio)
 
 | Nombre | Uso |

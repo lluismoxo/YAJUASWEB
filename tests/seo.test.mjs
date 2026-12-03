@@ -19,7 +19,31 @@ test('every localized page has consistent social metadata, reachable images and 
 });
 test('thank-you pages remain crawlable but are not indexed or listed in sitemap',async()=>{const xml=await readFile('public/sitemap.xml','utf8');assert.ok(!xml.includes('/lp/thank-you'));for(const l of languages){const s=await readFile('public'+l.prefix+'/lp/thank-you/index.html','utf8');assert.match(s,/<meta name="robots" content="noindex, follow">/)}});
 test('contact and catalyst landing pages have a primary heading without changing styling classes',async()=>{for(const route of ['get-started','labs/catalyst-grants']){const all=nodes(await readFile('public/'+route+'/index.html','utf8'));assert.equal(all.filter(n=>n.tagName==='h1').length,1,route)}});
-test('reviewed existing articles and use cases are discoverable in every language',async()=>{const routes=['blog/the-yaju-approach-to-ai-governance','blog/choosing-a-model-is-an-operations-decision','blog/introducing-the-software-factory','blog/the-total-cost-of-ai-ownership','blog/agents-and-systems-of-record','customer-stories/support-triage-with-agents','customer-stories/agents-in-cloud-operations','customer-stories/agents-in-contract-review','customer-stories/agents-in-enterprise-integration'];const xml=await readFile('public/sitemap.xml','utf8');for(const l of languages)for(const route of routes){const s=await readFile('public'+l.prefix+'/'+route+'/index.html','utf8');assert.ok(!/name="robots"[^>]+noindex/.test(s));assert.ok(xml.includes('<loc>https://yajuas.com'+l.prefix+'/'+route+'</loc>'));assert.ok(s.includes('"@type":"Article"'))}});
+test('reviewed articles and use cases can be indexed and their links followed in every language', async () => {
+ const routes = [
+  'blog/the-yaju-approach-to-ai-governance',
+  'blog/choosing-a-model-is-an-operations-decision',
+  'blog/introducing-the-software-factory',
+  'blog/the-total-cost-of-ai-ownership',
+  'blog/agents-and-systems-of-record',
+  'customer-stories/support-triage-with-agents',
+  'customer-stories/agents-in-cloud-operations',
+  'customer-stories/agents-in-contract-review',
+  'customer-stories/agents-in-enterprise-integration',
+ ];
+ const sitemap = await readFile('public/sitemap.xml', 'utf8');
+ for (const language of languages) {
+  for (const route of routes) {
+   const path = language.prefix + '/' + route;
+   const html = await readFile('public' + path + '/index.html', 'utf8');
+   const robots = nodes(html).filter(node => node.tagName === 'meta')
+    .map(attrs).filter(meta => meta.name === 'robots').map(meta => meta.content);
+   assert.deepEqual(robots, ['index, follow'], path);
+   assert.ok(sitemap.includes('<loc>https://yajuas.com' + path + '</loc>'), path);
+   assert.ok(html.includes('"@type":"Article"'), path);
+  }
+ }
+});
 
 test('blog cards link directly to the article instead of a compatibility redirect', async () => {
  const inputs = JSON.parse(await readFile('config/site-inputs.json', 'utf8'));
@@ -31,6 +55,21 @@ test('blog cards link directly to the article instead of a compatibility redirec
    const href = attrs(link).href;
    if (!href?.startsWith(language.prefix + '/blog/')) continue;
    assert.ok(!legacyPaths.has(href.slice(language.prefix.length)), `Blog links to a legacy redirect: ${href}`);
+  }
+ }
+});
+
+test('structured entities and Open Graph reflect articles and products in each language',async()=>{
+ for(const lang of languages){
+  for(const [route,type,id] of [
+   ['blog/the-yaju-approach-to-ai-governance','article',lang.prefix+'/blog/the-yaju-approach-to-ai-governance#article'],
+   ['agent-orchestration-system','website','/#software'],
+  ]){
+   const html=await readFile('public'+lang.prefix+'/'+route+'/index.html','utf8');
+   assert.ok(html.includes('<meta property="og:type" content="'+type+'">'),route);
+   const blocks=[...html.matchAll(/<script\b(?=[^>]*type="application\/ld\+json")[^>]*>([^<]*)<\/script>/g)];
+   const data=blocks.map(match=>JSON.parse(match[1])).find(value=>value['@graph']);
+   assert.equal(data['@graph'].find(node=>node['@type']==='WebPage').mainEntity['@id'],'https://yajuas.com'+id);
   }
  }
 });

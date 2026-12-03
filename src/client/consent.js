@@ -3,18 +3,28 @@
   const ID = '__ANALYTICS_ID__';
   const KEY = 'yaju.cookie-consent.v1';
   const MAX_AGE = 180 * 24 * 60 * 60 * 1000;
-  let loaded = false, choice = null, banner, panel, toggle, returnFocus;
+  let loaded = false, choice = null, transientChoice, banner, panel, toggle, returnFocus;
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = gtag;
   window['ga-disable-' + ID] = true;
   gtag('consent', 'default', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',personalization_storage:'denied',security_storage:'granted',functionality_storage:'granted'});
-  function readChoice() {
+  function valid(value) {
+    return value?.version === 1 && typeof value.analytics === 'boolean' &&
+      Number.isFinite(value.savedAt) && value.savedAt <= Date.now() && Date.now() - value.savedAt < MAX_AGE;
+  }
+  function storedChoice(storage) {
     try {
-      const value = JSON.parse(localStorage.getItem(KEY));
-      if (value?.version === 1 && typeof value.analytics === 'boolean' && Number.isFinite(value.savedAt) && value.savedAt <= Date.now() && Date.now() - value.savedAt < MAX_AGE) return value;
-    } catch { /* Storage may be disabled. Default to no analytics. */ }
-    return null;
+      return JSON.parse(window[storage].getItem(KEY));
+    } catch { return null; }
+  }
+  function readChoice(memory) {
+    let latest = null;
+    for (const value of [memory, storedChoice('localStorage'), storedChoice('sessionStorage')]) {
+      if (valid(value) && (!latest || value.savedAt > latest.savedAt ||
+          (value.savedAt === latest.savedAt && !value.analytics))) latest = value;
+    }
+    return latest;
   }
   function clearAnalyticsCookies() {
     const domains = ['', location.hostname];
@@ -30,9 +40,9 @@
     }
   }
   function loadAnalytics() {
+    window['ga-disable-' + ID] = false;
     if (loaded) return;
     loaded = true;
-    window['ga-disable-' + ID] = false;
     gtag('consent', 'update', {analytics_storage:'granted'});
     gtag('js', new Date());
     gtag('set', {allow_google_signals:false, allow_ad_personalization_signals:false, cookie_expires:15552000});
@@ -41,7 +51,10 @@
     script.id = 'yaju-google-analytics'; script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.append(script);
-    for (const src of ['/_vercel/insights/script.js','/_vercel/speed-insights/script.js']) {
+    const beforeSend = event => choice?.analytics ? event : null;
+    for (const [api, src] of [['va', '/_vercel/insights/script.js'], ['si', '/_vercel/speed-insights/script.js']]) {
+      window[api] ??= (...command) => (window[api + 'q'] ??= []).push(command);
+      window[api]('beforeSend', beforeSend);
       const metric = document.createElement('script'); metric.defer = true; metric.src = src; document.head.append(metric);
     }
   }
@@ -51,15 +64,25 @@
     else {
       window['ga-disable-' + ID] = true;
       clearAnalyticsCookies();
-      // A reload unloads GA and Vercel listeners/timers completely. Do not send a
-      // consent-update ping on withdrawal: the next document starts denied.
-      if (loaded) { location.reload(); return; }
+      // Unload trackers only when the next document cannot restore an older opt-in.
+      if (loaded && !readChoice()?.analytics) { location.reload(); return; }
     }
     if (banner) banner.hidden = Boolean(choice);
   }
   function save(analytics) {
     const next = {version:1,analytics,savedAt:Date.now()};
-    try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* Honour the choice for this document even without storage. */ }
+    const stored = JSON.stringify(next);
+    transientChoice = null;
+    try {
+      localStorage.setItem(KEY, stored);
+      try { sessionStorage.removeItem(KEY); } catch { /* An older fallback expires normally. */ }
+    } catch {
+      if (!analytics) {
+        try { localStorage.removeItem(KEY); } catch { /* Prefer the latest session or in-memory choice. */ }
+      }
+      try { sessionStorage.setItem(KEY, stored); }
+      catch { transientChoice = next; }
+    }
     panel.close();
     apply(next);
   }
@@ -98,10 +121,11 @@
     if (!document.querySelector('.cky-banner-element')) {
       const button = document.createElement('button'); button.type = 'button'; button.className = 'yc-reopen'; button.textContent = 'Manage Cookies'; button.dataset.manageCookies = ''; root.append(button);
     }
-    apply(readChoice());
-    window.addEventListener('storage', e => {if (e.key === KEY || e.key === null) apply(readChoice());});
-    window.addEventListener('pageshow', () => apply(readChoice()));
-    window.addEventListener('focus', () => apply(readChoice()));
+    const reconcile = () => apply(readChoice(transientChoice));
+    reconcile();
+    window.addEventListener('storage', e => {if (e.key === KEY || e.key === null) reconcile();});
+    window.addEventListener('pageshow', reconcile);
+    window.addEventListener('focus', reconcile);
     setInterval(() => {if (choice && Date.now() - choice.savedAt >= MAX_AGE) apply(null);}, 60000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true}); else init();
