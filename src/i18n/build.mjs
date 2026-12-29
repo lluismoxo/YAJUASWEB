@@ -1,6 +1,7 @@
 import {optimizeMedia} from '../components/performance.mjs';
 import {optimizeSeo} from '../components/seo.mjs';
 import {secureHtml} from '../components/security.mjs';
+import {accountRoutes,fixSignInLinks,renderAccountEntry} from '../components/account-entry.mjs';
 import {readFile,writeFile,mkdir,readdir} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {languages,createTranslator} from './translate.mjs';
@@ -9,11 +10,15 @@ export async function buildLanguages(staging,root,inputs,rewriteApprovedMedia,as
  const pages=inputs.filter(entry=>entry.render==='page'||entry.render==='legal');
  const routeFor=p=>'/'+p.output.replace(/index\.html$/,'').replace(/\/$/,'');
  const routes=new Set(inputs.filter(p=>p.output.endsWith('/index.html')||p.output==='index.html').map(routeFor));
+ for(const route of accountRoutes){
+  if(routes.has(route))throw new Error('Duplicate account route: '+route);
+  routes.add(route);
+ }
  const assets=['native-navigation.js','native-page.js','native-forms.js','native-stack.js','native-labs.js','native-campaign.js','native-report.js','native-dissolve-headline.js','forms/forms2.js'].map(s=>'/assets/'+s);
  const scripts=new Set(assets);
  const sources=new Map(await Promise.all(pages.map(async p=>[p.output,await readFile(resolve(staging,p.output),'utf8')])));
  const rewriteBlogCovers=assignBlogCovers(sources);
- for(const [path,source] of sources)sources.set(path,rewriteBlogCovers(source));
+ for(const [path,source] of sources)sources.set(path,fixSignInLinks(rewriteBlogCovers(source)));
  const resources=new Map(await Promise.all(assets.map(async p=>[p,await readFile(resolve(staging,'.'+p),'utf8')])));
  const forms=(await readdir(resolve(staging,'assets/forms'))).filter(s=>s.endsWith('.html'));
  const sitemap=[];
@@ -21,6 +26,9 @@ export async function buildLanguages(staging,root,inputs,rewriteApprovedMedia,as
  for(const language of languages){
   const dictionary=language.prefix?JSON.parse(await readFile(resolve(root,`locales/${language.code}.json`),'utf8')):{};
   const tr=createTranslator({language,dictionary,routes,scripts});
+  for(const route of accountRoutes){
+   await emit(resolve(staging,'.'+language.prefix+route+'/index.html'),renderAccountEntry(route,language,tr.t));
+  }
   for(const page of pages){
    const route=routeFor(page),source=sources.get(page.output);
    const localized = localizedPage(source,route,language,dictionary,routes,scripts);

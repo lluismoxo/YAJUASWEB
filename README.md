@@ -12,7 +12,10 @@ La salida publicable es `public/`. `npm run build` y Vercel generan las páginas
 nativas por defecto. El constructor publica únicamente entradas explícitas; no
 copia indiscriminadamente el repositorio ni incluye el backend de `supabase/`.
 
-- `src/content/pages/`: contenido, metadatos y estados de las 137 páginas.
+- `src/content/pages/`: contenido, metadatos y estados de las 136 páginas.
+- `src/components/account-entry.mjs` genera `/login` y `/register` para cada idioma.
+  Estas entradas abren el panel en la misma pestaña, sin scripts, analítica
+  ni formularios locales. Cada destino es fijo y omite parámetros y fragmentos.
 - `src/components/`: plantillas y fragmentos compartidos; Legal tiene datos propios.
 - `src/client/`: interacciones nativas, cargadas según cada ruta.
 - `static/`: imágenes, fuentes, CSS y medios conservados.

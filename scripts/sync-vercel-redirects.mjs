@@ -58,10 +58,10 @@ export async function buildRedirectRules(root) {
   ];
 
   // Group only known pages. Unknown paths and static assets retain their existing behavior.
-  // Localized home pages keep their canonical slash. Registration is outside this migration.
+  // Localized home pages keep their canonical slash.
   const groups = new Map();
   for (const path of canonicalPaths) {
-    if (path === '/' || path === '/register') continue;
+    if (path === '/') continue;
     const slug = path.slice(1);
     const group = slug.includes('/') ? slug.split('/')[0] : '';
     if (!groups.has(group)) groups.set(group, []);

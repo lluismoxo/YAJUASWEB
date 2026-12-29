@@ -19,7 +19,7 @@ test('Vercel redirects include English and localized legacy and canonical aliase
     assert.ok(redirects.some(rule => rule.destination === destination), `Missing redirect to ${destination}`);
   }
   assert.ok(redirects.every(rule => rule.permanent && rule.destination.startsWith('/')));
-  assert.ok(redirects.every(rule => !rule.source.includes('register')));
+  assert.ok(redirects.every(rule => !/register|login/.test(rule.source)));
 });
 
 test('legacy redirects cannot shadow native routes or locale roots', async t => {

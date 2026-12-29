@@ -82,7 +82,7 @@ test('analytics is injected once per complete page and never into fragments', as
     if (html.includes('<head>')) { pages++; assert.equal(count, 1, entry.output); }
     else { fragments++; assert.equal(count, 0, entry.output); }
   }
-  assert.equal(pages, 186);
+  assert.equal(pages, 185);
   assert.equal(fragments, 7);
 });
 
