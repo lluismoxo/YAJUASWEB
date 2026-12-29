@@ -31,6 +31,7 @@ test('account entries forward only a supported site locale', () => {
 
 test('localized account entries navigate without scripts, forms, referrers or tracking', async () => {
   const sitemap = await readFile('public/sitemap.xml', 'utf8');
+  const logo = await readFile('static/logo.svg', 'utf8');
   for (const language of languages) {
     const dict = await catalog(language);
     for (const [route, label] of [['/login', 'Sign in'], ['/register', 'Create an account']]) {
@@ -50,7 +51,16 @@ test('localized account entries navigate without scripts, forms, referrers or tr
       assert.equal(attr(links[0], 'rel'), 'noreferrer', path);
       assert.equal(attr(links[0], 'target') ?? '_self', '_self', path);
       assert.equal(text(links[0]), dict[label], path);
-      assert.doesNotMatch(html, /<(?:script|form|input|img|iframe|link|base)\b|gtag|analytics/i);
+      // The redirect can paint before navigation. Only the local, embedded logo is allowed.
+      const images = elements(doc, 'img');
+      assert.equal(images.length, 1, path);
+      const src = attr(images[0], 'src');
+      assert.match(src, /^data:image\/png;base64,[A-Za-z0-9+/]+=*$/);
+      assert.ok(logo.includes('xlink:href="' + src + '"'));
+      assert.equal(attr(images[0], 'alt'), 'Yaju');
+      assert.equal(text(elements(doc, 'h1')[0]).trim(), '');
+      assert.equal(attr(images[0], 'srcset'), undefined);
+      assert.doesNotMatch(html, /<(?:script|form|input|iframe|link|base)\b|gtag|analytics/i);
       assert.ok(!sitemap.includes('https://yajuas.com' + path), path);
     }
   }
