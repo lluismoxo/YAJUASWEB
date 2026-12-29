@@ -30,7 +30,7 @@ test('localized account entries navigate without scripts, forms, referrers or tr
     const dict = await catalog(language);
     for (const [route, label] of [['/login', 'Sign in'], ['/register', 'Create an account']]) {
       const path = language.prefix + route;
-      const destination = 'https://yajuas.vercel.app' + route;
+      const destination = 'https://app.yajuas.com' + route;
       const html = await readFile('public' + path + '/index.html', 'utf8');
       const doc = parse(html), metas = elements(doc, 'meta');
       assert.equal(attr(elements(doc, 'html')[0], 'lang'), language.code);

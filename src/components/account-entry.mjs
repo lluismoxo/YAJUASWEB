@@ -16,7 +16,7 @@ export function fixSignInLinks(html) {
 
 export function renderAccountEntry(route, language, translate) {
   if (!actions.has(route)) throw new Error('Invalid account route');
-  const destination = 'https://yajuas.vercel.app' + route;
+  const destination = 'https://app.yajuas.com' + route;
   const label = translate(actions.get(route)).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   return `<!DOCTYPE html>
 <html lang="${language.code}" dir="ltr">
