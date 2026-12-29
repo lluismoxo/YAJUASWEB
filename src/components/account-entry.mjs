@@ -1,3 +1,5 @@
+import { languages } from '../i18n/translate.mjs';
+
 // Account forms live exclusively on the panel. The fixed, script-free navigation
 // starts a fresh GET without propagating a body, query string or fragment.
 const actions = new Map([
@@ -16,7 +18,9 @@ export function fixSignInLinks(html) {
 
 export function renderAccountEntry(route, language, translate) {
   if (!actions.has(route)) throw new Error('Invalid account route');
-  const destination = 'https://app.yajuas.com' + route;
+  // Only the build-time locale crosses origins. Do not copy incoming URL parameters.
+  if (!languages.some(({ code }) => code === language.code)) throw new Error('Invalid account language');
+  const destination = 'https://app.yajuas.com' + route + '?lang=' + language.code;
   const label = translate(actions.get(route)).replaceAll('&', '&amp;').replaceAll('<', '&lt;');
   return `<!DOCTYPE html>
 <html lang="${language.code}" dir="ltr">
